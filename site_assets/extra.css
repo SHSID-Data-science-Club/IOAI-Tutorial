@@ -1,0 +1,149 @@
+/* IOAI Guide — small layout tweaks on top of Material. */
+
+/* Comfortable line length for prose with inline math; wide code stays scrollable. */
+.md-grid {
+  max-width: 68rem;
+}
+.md-typeset {
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+.md-typeset code,
+.md-typeset pre > code {
+  font-size: 0.85em;
+  font-feature-settings: "liga" 0;
+}
+.md-typeset pre > code {
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+.md-typeset mjx-container {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* "Mark lesson complete" box injected at the top of every lesson. */
+.lesson-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.25rem 0 1rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.3rem;
+  background: var(--md-code-bg-color);
+  font-size: 0.75rem;
+}
+.lesson-progress label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  user-select: none;
+}
+.lesson-progress input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--md-accent-fg-color);
+}
+.lesson-progress.is-done {
+  border-color: #2e7d32;
+  background: rgba(46, 125, 50, 0.12);
+}
+
+/* Progress summary on the home page. */
+.progress-bar {
+  height: 0.7rem;
+  border-radius: 0.35rem;
+  background: var(--md-default-fg-color--lightest);
+  overflow: hidden;
+  margin: 0.5rem 0 1rem;
+}
+.progress-bar__fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--md-primary-fg-color), var(--md-accent-fg-color));
+  transition: width 0.4s ease;
+}
+.progress-chapters {
+  list-style: none;
+  margin: 0 0 1rem !important;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 0.25rem 1.5rem;
+}
+.progress-chapters li {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 !important;
+  padding: 0.15rem 0;
+  border-bottom: 1px dotted var(--md-default-fg-color--lightest);
+  font-size: 0.75rem;
+}
+.progress-hint {
+  font-size: 0.75rem;
+  color: var(--md-default-fg-color--light);
+}
+.progress-tick {
+  color: #2e7d32;
+  font-weight: 700;
+}
+
+/* Make the "Reveal:" blocks in solution write-ups stand out. */
+.md-typeset details.example {
+  border-width: 0 0 0 0.25rem;
+  border-left-color: var(--md-primary-fg-color);
+  box-shadow: var(--md-shadow-z1);
+  margin: 1.25rem 0;
+}
+.md-typeset details.example > summary {
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+  background: var(--md-primary-fg-color--transparent, rgba(63, 81, 181, 0.1));
+}
+.md-typeset details.example > summary::before {
+  background-color: var(--md-primary-fg-color);
+}
+
+/* Exercise answers (converted from <details>) — quieter than reveal blocks. */
+.md-typeset details.note > summary {
+  font-weight: 600;
+}
+
+/* Mermaid diagrams: allow horizontal scroll for wide flowcharts. */
+.md-typeset .mermaid {
+  overflow-x: auto;
+  text-align: center;
+}
+
+/* Tables: keep wide cheat-sheet tables scrollable rather than squashed. */
+.md-typeset__table {
+  min-width: 100%;
+}
+
+/* Keep the whole bank readable with JavaScript disabled. */
+#practice-filters:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .65rem;
+  padding: .7rem;
+  border-radius: .4rem;
+  background: var(--md-code-bg-color);
+}
+#practice-filters label { display: grid; gap: .2rem; font-size: .7rem; }
+#practice-filters label:first-child { flex: 1 1 12rem; min-width: 0; }
+#practice-filters :is(input, select, button) {
+  min-width: 0;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: .22rem;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  padding: .35rem;
+  font: inherit;
+}
+#practice-filters button { cursor: pointer; font-size: .7rem; }
+#practice-filters output { flex: 1 0 100%; font-size: .68rem; }
+.md-typeset table[hidden], .md-typeset tr[hidden] { display: none !important; }
